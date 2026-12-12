@@ -7,32 +7,33 @@
   <meta name="description" content="PCAP-Triage — a Python tool for offline analysis of .pcap/.pcapng captures, from generic traffic statistics to Modbus/TCP-aware detection: unauthorized masters and writers, function-code sweeps, and dangerous diagnostic commands." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:         #0b0f14;
-      --bg-2:       #0f1419;
-      --bg-3:       #141b22;
-      --bg-code:    #0d1117;
-      --border:     #1e2730;
-      --border-2:   #253040;
-      --text:       #c8d0da;
-      --text-dim:   #6b7a8d;
-      --text-faint: #3a4552;
-      --accent:     #4d9de0;
-      --accent-dim: #2d6fa8;
+      --bg:         #1b1b1b;
+      --bg-2:       #23211e;
+      --bg-3:       #2a2724;
+      --bg-code:    #141312;
+      --border:     #34312e;
+      --border-2:   #454039;
+      --text:       #e4ded8;
+      --text-dim:   #a39d97;
+      --text-faint: #756e67;
+      --accent:     #a78bfa;
+      --accent-dim: #67569b;
       --green:      #34c759;
       --yellow:     #ff9f0a;
       --red:        #ff453a;
-      --mono: 'DM Mono', monospace;
-      --sans: 'DM Sans', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Schibsted Grotesk', sans-serif;
     }
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
 
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,15,20,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(27,27,27,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
     .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 28px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { font-family: var(--mono); font-size: 13px; color: var(--accent); text-decoration: none; letter-spacing: 0.02em; }
     .nav-links { display: flex; list-style: none; }
@@ -44,10 +45,10 @@
     .hero-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
     .badge { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 3px; letter-spacing: 0.07em; text-transform: uppercase; }
     .badge-p { background: rgba(52,199,89,0.08);  color: var(--green);  border: 1px solid rgba(52,199,89,0.2); }
-    .badge-c { background: rgba(77,157,224,0.08); color: var(--accent); border: 1px solid rgba(77,157,224,0.2); }
+    .badge-c { background: rgba(167,139,250,0.08); color: var(--accent); border: 1px solid rgba(167,139,250,0.2); }
     .badge-s { background: rgba(255,159,10,0.08); color: var(--yellow); border: 1px solid rgba(255,159,10,0.2); }
-    .hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: #dce5ef; margin-bottom: 18px; }
-    .hero h1 strong { font-weight: 600; color: #edf2f7; }
+    .hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: #ffffff; margin-bottom: 18px; }
+    .hero h1 strong { font-weight: 600; color: #ffffff; }
     .hero-desc { font-size: 15px; color: var(--text-dim); font-weight: 300; max-width: 640px; line-height: 1.75; margin-bottom: 36px; border-left: 1px solid var(--border-2); padding-left: 20px; }
     .hero-info { display: flex; gap: 40px; flex-wrap: wrap; }
     .info-item { display: flex; flex-direction: column; gap: 4px; }
@@ -66,11 +67,11 @@
 
     .section { margin-bottom: 64px; }
     .s-num { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
-    .section h2 { font-size: 19px; font-weight: 600; color: #dce5ef; letter-spacing: -0.018em; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .section h3 { font-size: 14px; font-weight: 500; color: #b0c0d0; letter-spacing: -0.01em; margin: 26px 0 10px; }
+    .section h2 { font-size: 19px; font-weight: 600; color: #ffffff; letter-spacing: -0.018em; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .section h3 { font-size: 14px; font-weight: 500; color: #f3ece5; letter-spacing: -0.01em; margin: 26px 0 10px; }
     .section p { font-size: 14px; color: var(--text-dim); line-height: 1.8; margin-bottom: 12px; }
     .section p strong { color: var(--text); font-weight: 500; }
-    .section code { font-family: var(--mono); font-size: 12px; color: #a8bccd; background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; }
+    .section code { font-family: var(--mono); font-size: 12px; color: #ecd9c9; background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; }
     .section ul, .section ol { color: var(--text-dim); font-size: 14px; line-height: 1.8; padding-left: 22px; margin: 10px 0 14px; }
     .section ul li, .section ol li { margin-bottom: 6px; }
 
@@ -79,7 +80,7 @@
     .pl { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.1em; text-transform: uppercase; }
     .pd { display: flex; gap: 5px; }
     .pd span { width: 8px; height: 8px; border-radius: 50%; display: block; }
-    pre code { display: block; padding: 18px; font-family: var(--mono); font-size: 12px; line-height: 1.72; color: #a0b8cc; overflow-x: auto; white-space: pre; background: none; border: none; }
+    pre code { display: block; padding: 18px; font-family: var(--mono); font-size: 12px; line-height: 1.72; color: #ddd5cc; overflow-x: auto; white-space: pre; background: none; border: none; }
     .ca { color: var(--accent); }
     .cg { color: var(--green); }
     .cr { color: var(--red); }
@@ -87,8 +88,8 @@
     .cf { color: var(--text-faint); }
 
     .callout { padding: 14px 18px; border-radius: 5px; margin: 18px 0; border-left: 2px solid; font-size: 13px; line-height: 1.7; }
-    .blue   { background: rgba(77,157,224,0.05);  border-color: var(--accent); color: #88aacc; }
-    .yellow { background: rgba(255,159,10,0.05);  border-color: var(--yellow); color: #aa8855; }
+    .blue   { background: rgba(167,139,250,0.05);  border-color: var(--accent); color: #d9cdc2; }
+    .yellow { background: rgba(255,159,10,0.05);  border-color: var(--yellow); color: #dcb77f; }
     .callout strong { color: inherit; font-weight: 600; }
     .callout code { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 3px; font-family: var(--mono); font-size: 11.5px; }
 
@@ -117,20 +118,29 @@
     @media (max-width: 860px) { .body-wrap { grid-template-columns: 1fr; } .toc { display: none; } .stat-row { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .hero, .body-wrap { padding-left: 20px; padding-right: 20px; } .footer-inner { flex-direction: column; gap: 12px; } }
   </style>
+  <link rel="stylesheet" href="../assets/css/article.css" />
+  <meta name="theme-color" content="#1b1b1b" />
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="../index.html">CyberMaks</a>
-    <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="../methodology.html">Methodology</a></li>
-      <li><a href="../about.html">About</a></li>
-      <li><a href="../index.html#tools" class="active">Tools</a></li>
-    </ul>
-  </div>
-</nav>
+<header class="site-nav">
+    <div class="wrap site-nav-inner">
+      <a class="site-brand" href="../index.html">cybermaks<span>x</span></a>
+      <ul class="site-pill" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#writeups">Write-ups</a></li>
+        <li><a href="../index.html#tools" class="active">Tools</a></li>
+        <li><a href="../methodology.html">Methodology</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="site-tools">
+        <button class="site-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
 <header class="hero">
   <div class="hero-meta">
@@ -491,16 +501,17 @@ python main.py capture.pcap <span class="ca">--allow-master 10.1.1.0/24 --allow-
 
 </div>
 
-<footer>
-  <div class="footer-inner">
-    <span class="footer-copy">&copy; 2026 Maks Huseynli</span>
-    <div class="footer-links">
-      <a href="../about.html">About</a>
-      <a href="../methodology.html">Methodology</a>
-      <a href="../contact.html">Contact</a>
+  <div class="site-footer" role="contentinfo">
+    <div class="wrap site-footer-inner">
+      <span class="site-footer-copy">© 2026 Maks Huseynli · cybermaksx.com</span>
+      <div class="site-footer-links">
+        <a href="../about.html">About</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../talks/breach-and-climb/index.html">Talks</a>
+        <a href="../contact.html">Contact</a>
+      </div>
     </div>
   </div>
-</footer>
-
+  <script src="../assets/js/site.js"></script>
 </body>
 </html>

@@ -7,27 +7,28 @@
   <meta name="description" content="Coldstart TryHackMe writeup — Anonymous FTP leaks source code, SSRF bypasses hostname allowlist to read internal admin notes, wildcard injection in cron escalates to root." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:       #0b0f14;
-      --bg-2:     #0f1419;
-      --bg-3:     #141b22;
-      --bg-code:  #0d1117;
-      --border:   #1e2730;
-      --border-2: #253040;
-      --text:     #c8d0da;
-      --text-dim: #6b7a8d;
-      --text-faint: #3a4552;
-      --accent:   #4d9de0;
-      --accent-dim: #2d6fa8;
+      --bg:       #1b1b1b;
+      --bg-2:     #23211e;
+      --bg-3:     #2a2724;
+      --bg-code:  #141312;
+      --border:   #34312e;
+      --border-2: #454039;
+      --text:     #e4ded8;
+      --text-dim: #a39d97;
+      --text-faint: #756e67;
+      --accent:   #93c5fd;
+      --accent-dim: #5b7a9c;
       --green:    #34c759;
       --yellow:   #ff9f0a;
       --red:      #ff453a;
-      --mono: 'DM Mono', monospace;
-      --sans: 'DM Sans', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Schibsted Grotesk', sans-serif;
     }
 
     html { scroll-behavior: smooth; }
@@ -50,7 +51,7 @@
       justify-content: space-between;
       padding: 0 2rem;
       height: 56px;
-      background: rgba(11,15,20,0.85);
+      background: rgba(27,27,27,0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -113,7 +114,7 @@
       border-radius: 3px;
       text-transform: uppercase;
     }
-    .badge-platform { background: rgba(77,157,224,0.1); color: var(--accent); border: 1px solid rgba(77,157,224,0.2); }
+    .badge-platform { background: rgba(147,197,253,0.1); color: var(--accent); border: 1px solid rgba(147,197,253,0.2); }
     .badge-medium   { background: rgba(255,159,10,0.1);  color: var(--yellow); border: 1px solid rgba(255,159,10,0.2); }
     .badge-easy     { background: rgba(52,199,89,0.08);  color: #34c759;       border: 1px solid rgba(52,199,89,0.2); }
     .badge-tag      { background: rgba(255,255,255,0.04); color: var(--text-dim); border: 1px solid var(--border); }
@@ -122,7 +123,7 @@
       font-family: var(--sans);
       font-size: 28px;
       font-weight: 600;
-      color: #e8edf3;
+      color: #ffffff;
       line-height: 1.25;
       letter-spacing: -0.3px;
       margin-bottom: 0.75rem;
@@ -188,7 +189,7 @@
     h2 {
       font-size: 18px;
       font-weight: 600;
-      color: #e8edf3;
+      color: #ffffff;
       letter-spacing: -0.2px;
       margin-bottom: 1rem;
     }
@@ -196,8 +197,8 @@
     p:last-child { margin-bottom: 0; }
 
     .callout {
-      background: rgba(77,157,224,0.06);
-      border: 1px solid rgba(77,157,224,0.15);
+      background: rgba(147,197,253,0.06);
+      border: 1px solid rgba(147,197,253,0.15);
       border-left: 2px solid var(--accent);
       border-radius: 4px;
       padding: 0.85rem 1.1rem;
@@ -377,19 +378,29 @@
       footer { flex-direction: column; gap: 1rem; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/css/article.css" />
+  <meta name="theme-color" content="#1b1b1b" />
 </head>
 <body>
 
-<nav>
-  <a class="nav-brand" href="../index.html">CyberMaks</a>
-  <ul class="nav-links">
-    <li><a href="../index.html#case-studies">Case Studies</a></li>
-    <li><a href="../methodology.html">Methodology</a></li>
-    <li><a href="../about.html">About</a></li>
-    <li><a href="../index.html#tools">Tools</a></li>
-    <li><a href="../contact.html">Contact</a></li>
-  </ul>
-</nav>
+<header class="site-nav">
+    <div class="wrap site-nav-inner">
+      <a class="site-brand" href="../index.html">cybermaks<span>x</span></a>
+      <ul class="site-pill" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#writeups" class="active">Write-ups</a></li>
+        <li><a href="../index.html#tools">Tools</a></li>
+        <li><a href="../methodology.html">Methodology</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="site-tools">
+        <button class="site-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
 <div class="page-wrap">
 
@@ -701,14 +712,6 @@ whoami
     </table>
   </div>
 
-  <footer>
-    <span class="footer-brand">cybermaksx.com</span>
-    <div class="footer-links">
-      <a href="https://github.com/cybermaksx" target="_blank">GitHub</a>
-      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-    </div>
-  </footer>
-
 </div>
 
 <script>
@@ -721,5 +724,17 @@ whoami
   }
 </script>
 
+  <div class="site-footer" role="contentinfo">
+    <div class="wrap site-footer-inner">
+      <span class="site-footer-copy">© 2026 Maks Huseynli · cybermaksx.com</span>
+      <div class="site-footer-links">
+        <a href="../about.html">About</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../talks/breach-and-climb/index.html">Talks</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/site.js"></script>
 </body>
 </html>
