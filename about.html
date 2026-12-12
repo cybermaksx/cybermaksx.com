@@ -84,28 +84,36 @@
     </div>
     <div class="wrap about-grid">
       <div class="prose">
-        <p>I work in offensive security with a focus on <strong>web application exploitation</strong> and structured penetration testing methodology. My work centers on understanding how systems fail — not just locating vulnerabilities, but tracing them back to the design decisions that made them possible.</p>
-        <p>Most of my current work involves CTF environments and lab-based research, with a deliberate focus on building methodology over collecting flags. Each writeup I publish is meant to document not just the exploit path, but the reasoning process — how the attack surface was scoped, what was enumerated, and why specific vectors were prioritized.</p>
-        <p>I'm progressing toward the <strong>OSCP certification</strong>, which aligns with my focus on structured, manual exploitation techniques over tool dependency. The lab environment forces disciplined enumeration and creative problem-solving under constraint — both of which are the actual skills that matter in the field.</p>
-        <p>My longer-term goal is to work in red team operations or offensive consulting, where the objective is to think and operate as an adversary against well-defended targets. I'm less interested in automated scanning outputs and more interested in <strong>understanding the systems deeply enough to find what automated tools miss</strong>.</p>
-        <p>This site is a working record of that development — not a polished marketing artifact. The writeups reflect real analysis at a junior level, with the expectation that the quality and complexity of the work improves over time.</p>
+        <p>I'm an offensive security practitioner specialising in <strong>web application exploitation, Active Directory and ICS/OT</strong>. My work covers the full attack chain — from the first open port to root — and traces every step back to the design decision that made it possible.</p>
+        <p>Each write-up on this site is a complete engagement record: how the attack surface was scoped, what was enumerated, which vectors were prioritised and why, and the root cause behind every finding. The set spans Hard-rated targets on Hack The Box and TryHackMe — <a href="writeups/logging.html">ADCS abuse on a Windows domain controller</a>, <a href="writeups/umbrella.html">container escapes</a>, <a href="writeups/redpanda.html">SSTI-to-XXE chains</a> and <a href="writeups/helix.html">Modbus and OPC UA industrial targets</a>.</p>
+        <p>I build my own tooling to understand techniques at the protocol level rather than the button level: <a href="projects/pcap-triage.html">PCAP-Triage</a>, an OT-aware network forensics tool backed by 301 tests; <a href="https://github.com/cybermaksx/pymap" target="_blank" rel="noopener">pymap</a>, a network mapper written on raw sockets; a public <a href="https://github.com/cybermaksx/CVE-2022-46364-Proof-of-the-concept" target="_blank" rel="noopener">proof of concept for CVE-2022-46364</a>; and an <a href="https://github.com/cybermaksx/ESP32-Evil-Twin-Deauth-Captive-Portal" target="_blank" rel="noopener">ESP32 lab for WiFi attack research</a>.</p>
+        <p>I share that work with the community. In November 2026 I built <strong>Breach &amp; Climb</strong>, a foothold-to-root CTF challenge, and <a href="talks/breach-and-climb/index.html">presented it at Istanbul Hackerspace's CTF night</a>.</p>
+        <p>I hold the <strong>eJPT</strong> and am completing the <strong>OSCP</strong>. My direction is red team operations and offensive consulting — engagements against well-defended environments, where manual depth finds what automated scanners miss.</p>
       </div>
 
       <aside>
         <div class="card">
-          <div class="card-head"><span>Focus areas</span><b>4</b></div>
+          <div class="card-head"><span>Focus areas</span><b>5</b></div>
           <ul class="kv">
             <li><span>Web Application Security</span><span class="pill main">Primary</span></li>
-            <li><span>Network Penetration Testing</span><span class="pill on">Active</span></li>
-            <li><span>Exploit Development</span><span class="pill wip">Learning</span></li>
-            <li><span>Privilege Escalation</span><span class="pill on">Active</span></li>
+            <li><span>Active Directory</span><span class="pill on">Core</span></li>
+            <li><span>ICS / OT Security</span><span class="pill on">Core</span></li>
+            <li><span>Linux &amp; Windows Privilege Escalation</span><span class="pill on">Core</span></li>
+            <li><span>Exploit Development</span><span class="pill wip">Research</span></li>
           </ul>
         </div>
         <div class="card">
           <div class="card-head"><span>Certifications</span><b>2</b></div>
           <ul class="kv">
-            <li><span>eJPT</span><span class="pill on">Active</span></li>
+            <li><span>eJPT</span><span class="pill on">Certified</span></li>
             <li><span>OSCP</span><span class="pill wip">In progress</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><span>Community</span><b>2</b></div>
+          <ul class="kv">
+            <li><span>Breach &amp; Climb CTF</span><span class="pill main">Author</span></li>
+            <li><span>Istanbul Hackerspace</span><span class="pill on">Speaker</span></li>
           </ul>
         </div>
         <div class="card">
