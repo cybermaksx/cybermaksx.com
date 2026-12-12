@@ -69,7 +69,7 @@ h2, .section h2 {
   letter-spacing: -0.02em;
   color: #fff;
 }
-.section h3, h3.sub { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: #f3ece5; }
+.section h3, h3.sub { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: #efedf5; }
 .section p, .page-wrap p { font-size: 16px; line-height: 1.75; color: var(--text-bench); }
 .section p strong, .page-wrap p strong { color: #fff; font-weight: 600; }
 .s-num, .section-num { color: var(--accent); font-size: 11.5px; }

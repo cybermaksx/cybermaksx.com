@@ -8,32 +8,32 @@
 
 :root {
   /* accent (--brand is fixed; --accent may be re-tinted per page) */
-  --brand:        #ff5a36;
-  --accent:       #ff5a36;
-  --accent-hover: #ff7a5c;
-  --accent-deep:  #b8361a;
-  --accent-tint:  rgba(255, 90, 54, 0.12);
-  --on-accent:    #1b1b1b;
+  --brand:        #a78bfa;
+  --accent:       #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-deep:  #6d28d9;
+  --accent-tint:  rgba(167, 139, 250, 0.14);
+  --on-accent:    #18181b;
 
   /* dark surfaces */
-  --bg-bench:     #1b1b1b;
-  --bg-dense:     #0e0e0e;
-  --bg-surface:   #23211e;
-  --bg-deeproom:  #291e16;
-  --border-bench: #3a3836;
-  --border-deep:  #564539;
-  --text-bench:   #ece8e6;
-  --text-bench-dim: #a39d97;
-  --text-bench-faint: #6d6762;
+  --bg-bench:     #18181b;
+  --bg-dense:     #0e0e10;
+  --bg-surface:   #222226;
+  --bg-deeproom:  #1f1b2e;
+  --border-bench: #34343c;
+  --border-deep:  #403a58;
+  --text-bench:   #ebeaf0;
+  --text-bench-dim: #a1a0ab;
+  --text-bench-faint: #6c6b76;
 
   /* light surfaces */
-  --enamel:        #faf7f4;
-  --enamel-warm:   #f6f1e6;
-  --enamel-muted:  #ece8e6;
-  --enamel-border: #d6d0c9;
-  --ink:           #1b1b1b;
-  --ink-soft:      #4b4845;
-  --ink-faint:     #8a847e;
+  --enamel:        #f8f7fb;
+  --enamel-warm:   #f1f0f6;
+  --enamel-muted:  #ebeaf0;
+  --enamel-border: #d8d6e1;
+  --ink:           #18181b;
+  --ink-soft:      #46454f;
+  --ink-faint:     #85838f;
 
   /* difficulty */
   --easy:   #059669;
@@ -72,7 +72,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 /* ── NAV ─────────────────────────────────────────────────────────────── */
 .site-nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(27, 27, 27, 0.86);
+  background: rgba(24,24,27, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-bench);
@@ -162,7 +162,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-hover); }
-.btn-ghost { border-color: var(--border-deep); color: var(--text-bench); background: rgba(27,27,27,.6); }
+.btn-ghost { border-color: var(--border-deep); color: var(--text-bench); background: rgba(24,24,27,.6); }
 .btn-ghost:hover { border-color: var(--text-bench-faint); }
 .btn-light {
   padding: 7px 14px; font-size: 13px;

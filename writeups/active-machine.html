@@ -12,17 +12,17 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #1b1b1b;
-      --bg-2:      #23211e;
-      --bg-3:      #2a2724;
-      --border:    #34312e;
-      --border-2:  #454039;
-      --text:      #e4ded8;
-      --text-dim:  #a39d97;
-      --text-faint:#756e67;
-      --accent:    #ff5a36;
-      --accent-dim:#9e3721;
-      --accent-glow: rgba(255,90,54,0.08);
+      --bg:        #18181b;
+      --bg-2:      #222226;
+      --bg-3:      #29282f;
+      --border:    #2f2e36;
+      --border-2:  #403f4a;
+      --text:      #e4e3ea;
+      --text-dim:  #a1a0ab;
+      --text-faint:#73727d;
+      --accent:    #a78bfa;
+      --accent-dim:#67569b;
+      --accent-glow: rgba(167,139,250,0.08);
       --red:       #e05c4d;
       --red-dim:   rgba(224,92,77,0.12);
       --green:     #4de08a;
@@ -50,7 +50,7 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(27,27,27,0.85);
+      background: rgba(24,24,27,0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -117,7 +117,7 @@
       position: absolute;
       bottom: -100px; left: -100px;
       width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(255,90,54,0.04) 0%, transparent 65%);
+      background: radial-gradient(circle, rgba(167,139,250,0.04) 0%, transparent 65%);
       pointer-events: none;
     }
 
@@ -301,8 +301,8 @@
       font-family: var(--mono);
       font-size: 10px;
       color: var(--accent);
-      background: rgba(255,90,54,0.07);
-      border: 1px solid rgba(255,90,54,0.2);
+      background: rgba(167,139,250,0.07);
+      border: 1px solid rgba(167,139,250,0.2);
       border-radius: 3px;
       padding: 4px 8px;
       white-space: nowrap;
@@ -471,7 +471,7 @@
     }
   </style>
   <link rel="stylesheet" href="../assets/css/article.css" />
-  <meta name="theme-color" content="#1b1b1b" />
+  <meta name="theme-color" content="#18181b" />
 </head>
 <body>
 
@@ -564,8 +564,8 @@
           <!-- Background glow -->
           <defs>
             <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ff5a36" stop-opacity="0.08"/>
-              <stop offset="100%" stop-color="#ff5a36" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
             </radialGradient>
             <radialGradient id="faceGrad" cx="50%" cy="35%" r="55%">
               <stop offset="0%" stop-color="#f5c9a0"/>
@@ -608,11 +608,11 @@
             <!-- Screen glow -->
             <rect x="4" y="-26" width="96" height="57" rx="2" fill="#0a1828"/>
             <!-- Terminal text on screen -->
-            <text x="8" y="-10" font-family="monospace" font-size="6" fill="#ff5a36">$ sudo -i</text>
+            <text x="8" y="-10" font-family="monospace" font-size="6" fill="#a78bfa">$ sudo -i</text>
             <text x="8" y="-2" font-family="monospace" font-size="6" fill="#4de08a">root@htb:~#</text>
             <text x="8" y="6" font-family="monospace" font-size="6" fill="#4de08a">cat root.txt</text>
             <text x="8" y="14" font-family="monospace" font-size="6" fill="#e05c4d">███████████████</text>
-            <text x="8" y="22" font-family="monospace" font-size="6" fill="#ff5a36">█<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></text>
+            <text x="8" y="22" font-family="monospace" font-size="6" fill="#a78bfa">█<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></text>
             <!-- Keyboard base -->
             <rect x="-5" y="35" width="114" height="8" rx="2" fill="#141b22" stroke="#1e2730" stroke-width="1"/>
           </g>
@@ -678,7 +678,7 @@
           <path d="M 198 165 Q 202 148 195 130 L 192 135 Q 198 148 194 165Z" fill="#141d28" opacity="0.6"/>
 
           <!-- Little star/sparkle detail -->
-          <text x="96" y="100" font-size="10" fill="#ff5a36" opacity="0.7">✦</text>
+          <text x="96" y="100" font-size="10" fill="#a78bfa" opacity="0.7">✦</text>
           <text x="174" y="97" font-size="8" fill="#4de08a" opacity="0.6">✦</text>
         </svg>
       </div>

@@ -5,12 +5,12 @@
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--border-bench);
-  background: radial-gradient(1000px 500px at 25% 40%, #26231f 0%, var(--bg-bench) 70%);
+  background: radial-gradient(1000px 500px at 25% 40%, #22212b 0%, var(--bg-bench) 70%);
 }
 .hero-ascii {
   position: absolute; inset: 0;
   font: 12px/18px var(--font-mono);
-  color: rgba(236, 232, 230, 0.13);
+  color: rgba(235,234,240, 0.13);
   white-space: pre;
   overflow: hidden;
   pointer-events: none;
@@ -45,7 +45,7 @@
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-stats {
-  display: flex; flex-wrap: wrap; gap: 36px;
+  display: flex; flex-wrap: wrap; gap: 32px;
   margin-top: 48px;
   padding-top: 24px;
   border-top: 1px dashed var(--border-bench);
@@ -64,7 +64,7 @@
 
 /* showcase "case" panel */
 .case {
-  background: linear-gradient(180deg, var(--bg-deeproom), #1f1813);
+  background: linear-gradient(180deg, var(--bg-deeproom), #19171f);
   border: 1px solid var(--border-deep);
   border-radius: 18px;
   padding: 20px;
@@ -160,7 +160,7 @@
 .section { padding: 96px 0; }
 .section-light { background: var(--enamel); color: var(--ink); }
 .section-warm  { background: var(--enamel-warm); color: var(--ink); border-top: 1px solid var(--enamel-border); }
-.section-dark  { background: linear-gradient(180deg, #211a14, var(--bg-bench)); }
+.section-dark  { background: linear-gradient(180deg, #1c1a26, var(--bg-bench)); }
 
 .section-head {
   display: flex; justify-content: space-between; align-items: flex-end;
@@ -242,7 +242,7 @@
 .post:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--tint) 45%, var(--enamel-border));
-  box-shadow: 0 18px 40px -22px rgba(27,27,27,.35);
+  box-shadow: 0 18px 40px -22px rgba(24,24,27,.35);
 }
 .post[hidden] { display: none; }
 .post-meta {
@@ -281,12 +281,12 @@
 .post:hover .post-go { color: var(--accent-deep); }
 
 /* category tints */
-.t-web    { --tint: #ea580c; }
+.t-web    { --tint: #7c3aed; }
 .t-ot     { --tint: #0d9488; }
-.t-ad     { --tint: #4f46e5; }
-.t-docker { --tint: #0284c7; }
+.t-ad     { --tint: #2563eb; }
+.t-docker { --tint: #0891b2; }
 .t-res    { --tint: #be123c; }
-.t-tool   { --tint: #7c3aed; }
+.t-tool   { --tint: #c026d3; }
 
 .empty {
   display: none;
@@ -371,7 +371,7 @@
   padding: 16px;
   border: 1px solid var(--border-bench);
   border-radius: 10px;
-  background: #121212;
+  background: #111113;
   color: var(--text-bench);
   white-space: pre-wrap;
 }

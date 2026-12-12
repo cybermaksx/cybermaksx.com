@@ -76,7 +76,7 @@
 
 /* ── MANIFESTO (about) ───────────────────────────────────────────────── */
 .manifesto {
-  background: linear-gradient(180deg, #211a14, var(--bg-bench));
+  background: linear-gradient(180deg, #1c1a26, var(--bg-bench));
   border-bottom: 1px solid var(--border-bench);
   padding: 88px 0 96px;
 }
@@ -154,7 +154,7 @@
 .contact-link:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--enamel-border));
-  box-shadow: 0 16px 36px -22px rgba(27,27,27,.35);
+  box-shadow: 0 16px 36px -22px rgba(24,24,27,.35);
 }
 .contact-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .contact-icon {
