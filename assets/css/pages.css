@@ -72,6 +72,71 @@
 .pill.wip  { color: var(--medium); border-color: color-mix(in srgb, var(--medium) 35%, #fff); }
 .pill.main { color: var(--accent-deep); border-color: color-mix(in srgb, var(--accent) 40%, #fff); background: var(--accent-tint); }
 
+/* ── MANIFESTO (about) ───────────────────────────────────────────────── */
+.manifesto {
+  background: linear-gradient(180deg, #211a14, var(--bg-bench));
+  border-bottom: 1px solid var(--border-bench);
+  padding: 88px 0 96px;
+}
+.manifesto-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  margin-bottom: 28px;
+}
+.manifesto-head h2 {
+  font: 800 clamp(30px, 3.6vw, 42px)/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.manifesto-meta { font: 12.5px var(--font-mono); color: var(--accent); letter-spacing: .04em; }
+
+.tenets {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border-bench);
+}
+.tenets li {
+  display: flex; align-items: baseline; gap: 18px;
+  padding: 22px 8px 22px 0;
+  border-bottom: 1px solid var(--border-bench);
+  font: 700 clamp(19px, 2vw, 24px)/1.3 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--text-bench);
+  transition: color .25s;
+}
+.tenets li:nth-child(odd) { padding-right: 32px; }
+.tenets li:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--border-bench); }
+.tenets li:hover { color: #fff; }
+.tenets li span {
+  flex: none;
+  font: 500 12.5px var(--font-mono);
+  color: var(--accent);
+  min-width: 22px;
+}
+
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.why-card {
+  padding: 22px;
+  border: 1px solid var(--border-deep);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-deeproom) 70%, transparent);
+}
+.why-card small {
+  display: block;
+  font: 11.5px var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.why-card p { font-size: 16.5px; line-height: 1.6; color: var(--text-bench); }
+
+.body-title {
+  font: 800 clamp(26px, 3vw, 34px)/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+}
+
 /* ── CONTACT ─────────────────────────────────────────────────────────── */
 .contact-list { list-style: none; display: grid; gap: 14px; max-width: 760px; }
 .contact-link {
@@ -153,6 +218,11 @@
 
 @media (max-width: 860px) {
   .about-grid { grid-template-columns: 1fr; }
+  .why { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .tenets { grid-template-columns: 1fr; }
+  .tenets li:nth-child(n) { padding: 18px 0; border-left: 0; }
 }
 @media (max-width: 560px) {
   .phase { grid-template-columns: 1fr; }
