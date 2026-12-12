@@ -1,0 +1,107 @@
+/* cybermaksx.com — write-up / project page layer.
+   Loaded AFTER each page's own inline <style>, so it re-themes the legacy
+   templates without touching their content. Every page sets its own --accent. */
+
+body { overflow-x: hidden; font-family: var(--font-sans); }
+
+/* ── "room" glow behind the header, tinted with the page accent ─────── */
+.hero, .post-header, .writeup-hero { position: relative; isolation: isolate; }
+.hero::before, .post-header::before, .writeup-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0; bottom: 0;
+  left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background:
+    radial-gradient(900px 380px at 20% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.post-header::before { top: -120px; }
+
+/* ── hero template ───────────────────────────────────────────────────── */
+.hero { padding-top: 64px; isolation: isolate; }
+.hero h1, .hero h1 strong, .writeup-hero h1, .writeup-hero h1 strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.hero h1, .writeup-hero h1 { font-size: clamp(38px, 6vw, 68px); }
+.writeup-hero { padding-top: 64px; }
+.hero-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-bench-dim);
+  font-weight: 400;
+  border-left: 2px solid var(--accent);
+}
+.hero-desc code { font-size: .88em; }
+.info-label { color: var(--text-bench-faint); }
+.info-value { color: var(--text-bench); font-size: 13px; }
+
+.body-wrap { padding-top: 56px; }
+/* grid children must be allowed to shrink, or wide <pre> blocks push the page sideways on mobile */
+.body-wrap > *, .writeup-content > * { min-width: 0; }
+.toc { top: 88px; }
+.toc ul a { font-size: 12.5px; border-radius: 6px; }
+.toc ul a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+/* ── post-header template ────────────────────────────────────────────── */
+.page-wrap { padding-top: 56px; }
+.post-header { isolation: isolate; }
+.post-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 56px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.back-link { font-size: 12.5px; }
+.chain-block { border-radius: 12px; }
+
+/* ── shared typography ───────────────────────────────────────────────── */
+h2, .section h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.section h3, h3.sub { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: #f3ece5; }
+.section p, .page-wrap p { font-size: 16px; line-height: 1.75; color: var(--text-bench); }
+.section p strong, .page-wrap p strong { color: #fff; font-weight: 600; }
+.s-num, .section-num { color: var(--accent); font-size: 11.5px; }
+li { line-height: 1.7; }
+
+.page-wrap a:not([class]):not(.toc a), .body-wrap a:not([class]):not(.toc a), .writeup-content a:not([class]):not(.toc a) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.page-wrap a:not([class]):not(.toc a):hover, .body-wrap a:not([class]):not(.toc a):hover, .writeup-content a:not([class]):not(.toc a):hover { text-decoration-color: var(--accent); }
+
+/* ── badges ──────────────────────────────────────────────────────────── */
+.badge { border-radius: 6px; font-size: 11px; letter-spacing: .05em; padding: 3px 9px; }
+
+/* ── code ────────────────────────────────────────────────────────────── */
+pre { border-radius: 10px; }
+.code-label { border-radius: 10px 10px 0 0; }
+.code-block pre { border-radius: 0 0 10px 10px; }
+pre, pre code { font-size: 13px; }
+code { border-radius: 5px; }
+
+/* ── callouts, screenshots, tables ───────────────────────────────────── */
+.callout { border-radius: 8px; font-size: 14.5px; }
+.shot, .steps, .chain, .ports { border-radius: 12px; }
+th { color: var(--text-bench-dim); }
+
+/* ── selection ───────────────────────────────────────────────────────── */
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: #fff; }
+
+@media (max-width: 760px) {
+  .hero { padding-top: 40px; }
+  .page-wrap { padding-top: 36px; }
+}
