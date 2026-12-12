@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32 WiFi Attack Lab — Project — CyberMaks</title>
+  <meta name="description" content="ESP32 WiFi attack lab: raw 802.11 deauthentication, an evil twin on the target channel and a captive portal that verifies passwords against the real AP — rebuilt from scratch on Arduino core 3.x, with a defence section." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #18181b;
+      --bg-2:       #222226;
+      --bg-3:       #29282f;
+      --bg-code:    #121214;
+      --border:     #2f2e36;
+      --border-2:   #403f4a;
+      --text:       #e4e3ea;
+      --text-dim:   #a1a0ab;
+      --text-faint: #73727d;
+      --accent:     #22d3ee;
+      --accent-dim: #158293;
+      --green:      #34c759;
+      --yellow:     #ff9f0a;
+      --red:        #ff453a;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Schibsted Grotesk', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(24,24,27,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 28px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: var(--mono); font-size: 13px; color: var(--accent); text-decoration: none; letter-spacing: 0.02em; }
+    .nav-links { display: flex; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--text-dim); text-decoration: none; padding: 6px 16px; border-radius: 4px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
+
+    .hero { padding: 96px 28px 56px; max-width: 1100px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+    .hero-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+    .badge { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 3px; letter-spacing: 0.07em; text-transform: uppercase; }
+    .badge-p { background: rgba(52,199,89,0.08);  color: var(--green);  border: 1px solid rgba(52,199,89,0.2); }
+    .badge-c { background: rgba(34,211,238,0.08); color: var(--accent); border: 1px solid rgba(34,211,238,0.2); }
+    .badge-s { background: rgba(255,159,10,0.08); color: var(--yellow); border: 1px solid rgba(255,159,10,0.2); }
+    .hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: #ffffff; margin-bottom: 18px; }
+    .hero h1 strong { font-weight: 600; color: #ffffff; }
+    .hero-desc { font-size: 15px; color: var(--text-dim); font-weight: 300; max-width: 640px; line-height: 1.75; margin-bottom: 36px; border-left: 1px solid var(--border-2); padding-left: 20px; }
+    .hero-info { display: flex; gap: 40px; flex-wrap: wrap; }
+    .info-item { display: flex; flex-direction: column; gap: 4px; }
+    .info-label { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.12em; text-transform: uppercase; }
+    .info-value { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+    .info-value a { color: var(--accent); text-decoration: none; }
+    .info-value a:hover { text-decoration: underline; }
+
+    .body-wrap { display: grid; grid-template-columns: 1fr 196px; gap: 64px; max-width: 1100px; margin: 0 auto; padding: 64px 28px 120px; align-items: start; }
+
+    .toc { position: sticky; top: 76px; }
+    .toc-label { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+    .toc ul { list-style: none; display: flex; flex-direction: column; gap: 1px; }
+    .toc ul a { display: block; font-size: 11px; color: var(--text-dim); text-decoration: none; padding: 5px 8px; border-radius: 3px; border-left: 1px solid transparent; transition: color 0.15s, border-color 0.15s; }
+    .toc ul a:hover { color: var(--accent); border-left-color: var(--accent-dim); }
+
+    .section { margin-bottom: 64px; }
+    .s-num { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+    .section h2 { font-size: 19px; font-weight: 600; color: #ffffff; letter-spacing: -0.018em; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .section h3 { font-size: 14px; font-weight: 500; color: #efedf5; letter-spacing: -0.01em; margin: 26px 0 10px; }
+    .section p { font-size: 14px; color: var(--text-dim); line-height: 1.8; margin-bottom: 12px; }
+    .section p strong { color: var(--text); font-weight: 500; }
+    .section code { font-family: var(--mono); font-size: 12px; color: #e2dcf5; background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; }
+    .section ul, .section ol { color: var(--text-dim); font-size: 14px; line-height: 1.8; padding-left: 22px; margin: 10px 0 14px; }
+    .section ul li, .section ol li { margin-bottom: 6px; }
+
+    pre { background: var(--bg-code); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin: 16px 0; }
+    .ph { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); }
+    .pl { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.1em; text-transform: uppercase; }
+    .pd { display: flex; gap: 5px; }
+    .pd span { width: 8px; height: 8px; border-radius: 50%; display: block; }
+    pre code { display: block; padding: 18px; font-family: var(--mono); font-size: 12px; line-height: 1.72; color: #d8d7e0; overflow-x: auto; white-space: pre; background: none; border: none; }
+    .ca { color: var(--accent); }
+    .cg { color: var(--green); }
+    .cr { color: var(--red); }
+    .cy { color: var(--yellow); }
+    .cf { color: var(--text-faint); }
+
+    .callout { padding: 14px 18px; border-radius: 5px; margin: 18px 0; border-left: 2px solid; font-size: 13px; line-height: 1.7; }
+    .blue   { background: rgba(34,211,238,0.05);  border-color: var(--accent); color: #d4d0e2; }
+    .yellow { background: rgba(255,159,10,0.05);  border-color: var(--yellow); color: #dcb77f; }
+    .callout strong { color: inherit; font-weight: 600; }
+    .callout code { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 3px; font-family: var(--mono); font-size: 11.5px; }
+
+    .tbl { width: 100%; border-collapse: collapse; margin: 16px 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .tbl thead tr { background: var(--bg-2); }
+    .tbl th { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-faint); text-align: left; padding: 10px 16px; font-weight: 400; border-bottom: 1px solid var(--border); }
+    .tbl td { padding: 10px 16px; font-family: var(--mono); font-size: 12px; color: var(--text-dim); border-bottom: 1px solid var(--border); background: var(--bg); vertical-align: top; }
+    .tbl tbody tr:last-child td { border-bottom: none; }
+    .tbl td:first-child { color: var(--accent); }
+    .tbl td.sev-h { color: var(--red); }
+    .tbl td.sev-m { color: var(--yellow); }
+    .tbl td em { color: var(--text); font-style: normal; font-family: var(--sans); font-size: 12.5px; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin: 16px 0 22px; }
+    .stat-cell { background: var(--bg-2); padding: 16px 14px; }
+    .stat-k { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.1em; text-transform: uppercase; }
+    .stat-v { font-family: var(--mono); font-size: 17px; color: var(--accent); margin-top: 4px; font-weight: 500; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--text-faint); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--text-faint); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-dim); }
+
+    @media (max-width: 860px) { .body-wrap { grid-template-columns: 1fr; } .toc { display: none; } .stat-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .hero, .body-wrap { padding-left: 20px; padding-right: 20px; } .footer-inner { flex-direction: column; gap: 12px; } }
+  </style>
+  <link rel="stylesheet" href="../assets/css/article.css" />
+  <meta name="theme-color" content="#18181b" />
+</head>
+<body>
+
+<header class="site-nav">
+    <div class="wrap site-nav-inner">
+      <a class="site-brand" href="../index.html">cybermaks<span>x</span></a>
+      <ul class="site-pill" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#writeups">Write-ups</a></li>
+        <li><a href="../index.html#tools" class="active">Tools</a></li>
+        <li><a href="../methodology.html">Methodology</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="site-tools">
+        <button class="site-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+<header class="hero">
+  <div class="hero-meta">
+    <span class="badge badge-p">Hardware</span>
+    <span class="badge badge-c">ESP32</span>
+    <span class="badge badge-c">802.11</span>
+    <span class="badge badge-c">Wireless</span>
+    <span class="badge badge-s">Lab only</span>
+  </div>
+  <h1><strong>ESP32 WiFi Attack Lab</strong></h1>
+  <p class="hero-desc">
+    A pocket-sized lab that runs the classic WiFi social-engineering chain end to end on a
+    single ESP32: raw 802.11 deauthentication frames push clients off an access point, a
+    clone of that network appears on the same channel, and a captive portal asks the user
+    to "confirm" their password — which the board then verifies against the real AP. I rebuilt
+    it from an open-source sketch whose transmit path was commented out, to understand every
+    step at the frame and firmware level, and to see what it takes to defend against it.
+  </p>
+  <div class="hero-info">
+    <div class="info-item"><span class="info-label">Board</span><span class="info-value">ESP32 (WROOM / DevKitC)</span></div>
+    <div class="info-item"><span class="info-label">Toolchain</span><span class="info-value">Arduino core 3.x · ESP-IDF</span></div>
+    <div class="info-item"><span class="info-label">Code</span><span class="info-value">1 sketch · ~650 lines C++</span></div>
+    <div class="info-item"><span class="info-label">License</span><span class="info-value">MIT</span></div>
+    <div class="info-item"><span class="info-label">Repo</span><span class="info-value"><a href="https://github.com/cybermaksx/ESP32-Evil-Twin-Deauth-Captive-Portal" target="_blank" rel="noopener">github.com/cybermaksx/ESP32-…</a></span></div>
+  </div>
+</header>
+
+<div class="body-wrap">
+
+  <main>
+
+    <!-- ── 01 OVERVIEW ── -->
+    <section class="section" id="overview">
+      <div class="s-num">01 / Overview</div>
+      <h2>Three attacks, one board</h2>
+      <p>
+        Evil twin attacks are usually demonstrated with a laptop, two WiFi adapters and a stack
+        of tools. This project squeezes the whole chain onto a microcontroller that fits in a
+        pocket and runs off a power bank. Three modules cooperate:
+      </p>
+      <p>
+        <strong>Deauthentication</strong> — handcrafted 802.11 management frames, sent straight from
+        the ESP32's radio, tell every client of the target AP that it has been disconnected.
+        <strong>Evil twin</strong> — the board re-broadcasts the target's SSID on the target's channel,
+        so a client that reconnects may land on the clone. <strong>Captive portal</strong> — wildcard DNS
+        sends every request to a lure page that asks for the WiFi password, and the board checks
+        each attempt against the real network.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat-cell"><div class="stat-k">Frames / burst</div><div class="stat-v">5 × 2</div></div>
+        <div class="stat-cell"><div class="stat-k">Burst interval</div><div class="stat-v">100 ms</div></div>
+        <div class="stat-cell"><div class="stat-k">Log storage</div><div class="stat-v">NVS · 24 h</div></div>
+        <div class="stat-cell"><div class="stat-k">Dependencies</div><div class="stat-v">core only</div></div>
+      </div>
+
+      <div class="callout yellow">
+        <strong>Lab use only.</strong> Deauthenticating or cloning networks you don't own or have
+        written permission to test is illegal in most jurisdictions. Every demo of this board
+        runs against my own hotspot or a dedicated lab SSID.
+      </div>
+    </section>
+
+    <!-- ── 02 ARCHITECTURE ── -->
+    <section class="section" id="architecture">
+      <div class="s-num">02 / Architecture</div>
+      <h2>A state machine in a single loop()</h2>
+      <p>
+        There is no RTOS task juggling and no filesystem. Everything — DNS, the web server, the
+        deauth loop, verification and housekeeping — is driven from one cooperative
+        <code>loop()</code> with timestamps instead of delays, so the portal never stalls while
+        frames are being sent.
+      </p>
+
+      <pre><div class="ph"><span class="pl">state flow</span><div class="pd"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div></div><code><span class="cf">boot ──► control AP</span> <span class="cf">(token-gated panel)</span> <span class="cf">──► scan every 15 s ──► select target</span>
+                                                            │
+             ┌──────────────────────────────────────────────┤
+             ▼                                              ▼
+   <span class="ca">deauth loop</span>                                     <span class="ca">evil twin</span>
+   target channel, burst every 100 ms              target SSID, same channel,
+                                                   open AP, wildcard DNS
+                                                            │
+                                                            ▼
+                     lure page ──► POST password ──► <span class="cy">log to NVS</span>
+                                                            │
+                                    pause deauth ──► WiFi.begin(real AP)
+                                                            │
+                        <span class="cr">wrong</span> ◄─────────────────────────────┴─────────► <span class="cg">correct</span>
+                    back to lure page                    stop deauth, restore control AP</code></pre>
+
+      <p>
+        The operator connects to a separate control hotspot and drives everything from a small
+        dark panel: a list of nearby networks (SSID, BSSID, channel), one-click target selection,
+        and two toggles. Every control request — and the panel itself — requires an admin token,
+        because once the evil twin is live the victim shares the same network as the panel and
+        could otherwise stop the attack from their own browser.
+      </p>
+    </section>
+
+    <!-- ── 03 DEAUTH ── -->
+    <section class="section" id="deauth">
+      <div class="s-num">03 / Deauthentication</div>
+      <h2>Talking to clients in the AP's voice</h2>
+      <p>
+        802.11 management frames in WPA2 networks are not authenticated by default. Anyone on
+        the channel can send a frame that claims to come from the access point, and clients will
+        believe it. The board builds a 26-byte frame by hand and transmits it raw with
+        <code>esp_wifi_80211_tx()</code>:
+      </p>
+
+      <table class="tbl">
+        <thead><tr><th>Field</th><th>Value</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Frame control</td><td>deauth, then disassoc</td><td><em>some clients ignore one type but honour the other</em></td></tr>
+          <tr><td>Receiver</td><td>broadcast</td><td><em>every client of the AP at once</em></td></tr>
+          <tr><td>Transmitter / BSSID</td><td>the target's real BSSID</td><td><em>the frame appears to come from the AP itself</em></td></tr>
+          <tr><td>Reason code</td><td>1 (unspecified)</td><td><em>generic, raises no special handling</em></td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        Two details turned out to matter on Arduino core 3.x. The legacy
+        <code>wifi_send_pkt_freedom</code> approach from older tutorials no longer works reliably,
+        so the rebuild uses the ESP-IDF raw-TX call — which only accepts frames while the radio is
+        in promiscuous mode, so that is enabled before every burst. And the radio has to be
+        pinned to the target's channel first; a frame sent on the wrong channel simply never
+        reaches anyone.
+      </p>
+      <p>
+        Scanning is suspended while deauth runs: a WiFi scan hops across all channels and would
+        silently break the burst loop.
+      </p>
+    </section>
+
+    <!-- ── 04 EVIL TWIN ── -->
+    <section class="section" id="twin">
+      <div class="s-num">04 / Evil twin &amp; portal</div>
+      <h2>Same name, same channel, different owner</h2>
+      <p>
+        <code>Start Evil Twin</code> reconfigures the board's built-in AP to broadcast the target
+        SSID — as an open network — on the target's channel. The original sketch left the clone on
+        channel 1, which meant it was either invisible to kicked clients or fighting its own deauth
+        bursts. Following the target's channel is the single change that made the chain work.
+      </p>
+      <p>
+        A <code>DNSServer</code> answers every query with the board's own address, so any HTTP
+        request from a connected device lands on the lure page, and phones pop it up automatically
+        as a captive portal. The page copy is deliberately generic — a "firmware update failed,
+        confirm your password to roll back" story with no real vendor branding.
+      </p>
+      <div class="callout blue">
+        <strong>Input hygiene, even on a lure.</strong> Only well-formed WPA passphrases (8–63
+        printable ASCII characters) are accepted. Every SSID and password is HTML-escaped before it
+        reaches the operator panel — an SSID is attacker-controlled text too, and a malicious one
+        shouldn't be able to inject markup into the panel.
+      </div>
+    </section>
+
+    <!-- ── 05 VERIFY ── -->
+    <section class="section" id="verify">
+      <div class="s-num">05 / Verification</div>
+      <h2>Checking the password against the real AP</h2>
+      <p>
+        A captured string is only useful if it's the right one, so after each submission the board
+        tries to join the genuine network with it. That created the most interesting bug of the
+        project: <strong>the board was deauthenticating its own verification connection.</strong>
+        The deauth loop kept firing at the AP the board was trying to join.
+      </p>
+      <p>
+        The fix is a small piece of coordination. A <code>verifying</code> flag pauses the deauth
+        bursts; <code>WiFi.begin()</code> is issued from <code>loop()</code> one second after the
+        disconnect has settled rather than inline in the HTTP handler; and a 30-second timeout
+        resumes deauth even if the victim closes the tab and never reaches the result page.
+        On success, deauth stops and the control hotspot comes back.
+      </p>
+      <p>
+        One more trap: by default the WiFi SDK persists station credentials to flash. After a
+        reboot the board would auto-connect to the victim network and break its own AP.
+        <code>WiFi.persistent(false)</code> keeps verification attempts out of the SDK's memory.
+      </p>
+    </section>
+
+    <!-- ── 06 STORAGE ── -->
+    <section class="section" id="storage">
+      <div class="s-num">06 / Storage</div>
+      <h2>Surviving reboots without a clock</h2>
+      <p>
+        Every attempt is written to NVS flash (<code>Preferences</code>) as one tab-separated blob,
+        capped at about 2.5 KB with the oldest lines evicted first. Entries expire after 24 hours —
+        but the ESP32 has no battery-backed clock and no NTP in the lab, so "24 hours" means
+        accumulated <em>uptime</em>: a counter that is itself persisted to NVS and carried across
+        reboots.
+      </p>
+      <p>
+        That counter is saved every 15 minutes rather than continuously, to keep flash wear down,
+        and it is written <em>before</em> each new log entry so a stored timestamp can never be
+        ahead of the stored clock after a power cut. Control characters are stripped before
+        storage, since the format itself is tab- and newline-delimited.
+      </p>
+    </section>
+
+    <!-- ── 07 ENGINEERING ── -->
+    <section class="section" id="engineering">
+      <div class="s-num">07 / Engineering notes</div>
+      <h2>What changed from the original</h2>
+      <p>
+        The starting point was an MIT-licensed sketch by aadesh0706 that shipped with its packet
+        transmission commented out — it compiled, but the attack never fired — and a README that
+        referenced files missing from the repository. The rebuild:
+      </p>
+      <table class="tbl">
+        <thead><tr><th>Area</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>Deauth</td><td><em>working raw TX via esp_wifi_80211_tx() bursts, deauth + disassoc</em></td></tr>
+          <tr><td>Evil twin</td><td><em>follows the target's channel instead of staying on 1</em></td></tr>
+          <tr><td>Logging</td><td><em>every attempt recorded, not only the successful one; persisted in NVS with a TTL</em></td></tr>
+          <tr><td>Verification</td><td><em>deauth paused while checking, deferred WiFi.begin(), 30 s timeout</em></td></tr>
+          <tr><td>Access control</td><td><em>admin token on the panel and on every control command</em></td></tr>
+          <tr><td>Memory</td><td><em>static HTML/CSS kept in const char[] in flash, String buffers pre-reserved to avoid heap fragmentation</em></td></tr>
+          <tr><td>Stability</td><td><em>first scan at boot, scans never block the live portal, index() renamed to avoid a libc clash</em></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ── 08 DEFENCE ── -->
+    <section class="section" id="defence">
+      <div class="s-num">08 / Defence</div>
+      <h2>How to stop all of this</h2>
+      <p>
+        Building the attack is the fastest way to understand which defences actually matter:
+      </p>
+      <p>
+        <strong>Protected Management Frames (802.11w).</strong> The deauth step only works because
+        management frames are unauthenticated. With PMF enabled — mandatory in WPA3, optional in
+        WPA2 — clients ignore forged deauth frames, and the first link of the chain breaks.
+        <strong>WPA3 / enterprise auth.</strong> WPA3-only and 802.1X networks are out of this lab's
+        scope for that reason. <strong>Wireless IDS.</strong> A flood of broadcast deauth frames and a
+        second, open AP with a known SSID are both loud, easily detectable signals.
+        <strong>People.</strong> A router never asks for its WiFi password through a web page — and the
+        clone is an <em>open</em> network where the real one was protected. Teaching users to notice
+        that is the cheapest control there is.
+      </p>
+    </section>
+
+    <!-- ── 09 LIMITATIONS ── -->
+    <section class="section" id="limitations">
+      <div class="s-num">09 / Known limitations</div>
+      <h2>What it doesn't do</h2>
+      <p>
+        2.4 GHz only, like the ESP32's radio. WPA3-only and 802.1X networks are out of scope. The
+        scan list is capped at 16 networks. The 24-hour expiry counts board uptime, not wall-clock
+        time. And it is a lab device: one hardcoded admin token, no TLS on the panel — fine for a
+        bench demo, not something to leave running.
+      </p>
+    </section>
+
+  </main>
+
+  <aside class="toc">
+    <div class="toc-label">// contents</div>
+    <ul>
+      <li><a href="#overview">01 · Overview</a></li>
+      <li><a href="#architecture">02 · Architecture</a></li>
+      <li><a href="#deauth">03 · Deauthentication</a></li>
+      <li><a href="#twin">04 · Evil twin &amp; portal</a></li>
+      <li><a href="#verify">05 · Verification</a></li>
+      <li><a href="#storage">06 · Storage</a></li>
+      <li><a href="#engineering">07 · Engineering notes</a></li>
+      <li><a href="#defence">08 · Defence</a></li>
+      <li><a href="#limitations">09 · Limitations</a></li>
+    </ul>
+  </aside>
+
+</div>
+
+  <div class="site-footer" role="contentinfo">
+    <div class="wrap site-footer-inner">
+      <span class="site-footer-copy">© 2026 Maks Huseynli · cybermaksx.com</span>
+      <div class="site-footer-links">
+        <a href="../about.html">About</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../talks/breach-and-climb/index.html">Talks</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

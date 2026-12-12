@@ -225,22 +225,8 @@
         </div>
         <p class="empty" id="empty" role="status">No write-ups match that filter.</p>
 
-        <!-- RESEARCH + TOOLS -->
-        <div class="split">
-        <div>
-        <h3 class="subhead" id="research">Security research</h3>
-        <div class="grid">
-          <a class="post t-res reveal" href="writeups/cve-2025-6018-6019.html">
-            <div class="post-meta"><b>Research</b><span>Advanced</span></div>
-            <h3>Exploit chain: CVE-2025-6018 + 6019</h3>
-            <p>In-depth analysis of a chained exploit path across two CVEs. Vulnerability interaction, root cause breakdown, and weaponization logic.</p>
-            <div class="post-foot"><div class="tags"><span class="tag">Linux</span><span class="tag">LPE</span><span class="tag hard">Advanced</span></div><span class="post-go">Read →</span></div>
-          </a>
-        </div>
-
-        </div>
-        <div>
-        <h3 class="subhead" id="tools">Tools</h3>
+        <!-- TOOLS + RESEARCH -->
+        <h3 class="subhead" id="tools">Tools &amp; research</h3>
         <div class="grid">
           <a class="post t-tool reveal" href="projects/pcap-triage.html">
             <div class="post-meta"><b>Tool · Python</b><span>301 tests</span></div>
@@ -248,8 +234,20 @@
             <p>Offline analysis of <code>.pcap</code> / <code>.pcapng</code>: traffic statistics, five scan detectors, ARP spoofing and DNS tunneling — plus its own MBAP parser and four Modbus/TCP detectors for function-code sweeps, dangerous writes and unauthorized masters. Deterministic JSON output.</p>
             <div class="post-foot"><div class="tags"><span class="tag">ICS / OT</span><span class="tag">Forensics</span></div><span class="post-go">Project →</span></div>
           </a>
-        </div>
-        </div>
+
+          <a class="post t-rf reveal" href="projects/esp32-wifi-lab.html">
+            <div class="post-meta"><b>Hardware · C++</b><span>ESP32</span></div>
+            <h3>ESP32 WiFi Attack Lab</h3>
+            <p>The full WiFi social-engineering chain on one microcontroller: raw 802.11 deauth frames via <code>esp_wifi_80211_tx()</code>, an evil twin on the target's channel, and a captive portal that verifies each password against the real AP. Rebuilt from a sketch whose transmit path never fired.</p>
+            <div class="post-foot"><div class="tags"><span class="tag">Wireless</span><span class="tag">802.11</span><span class="tag">Lab only</span></div><span class="post-go">Project →</span></div>
+          </a>
+
+          <a class="post t-res reveal" href="writeups/cve-2025-6018-6019.html">
+            <div class="post-meta"><b>Research</b><span>Advanced</span></div>
+            <h3>Exploit chain: CVE-2025-6018 + 6019</h3>
+            <p>In-depth analysis of a chained exploit path across two CVEs. Vulnerability interaction, root cause breakdown, and weaponization logic.</p>
+            <div class="post-foot"><div class="tags"><span class="tag">Linux</span><span class="tag">LPE</span><span class="tag hard">Advanced</span></div><span class="post-go">Read →</span></div>
+          </a>
         </div>
       </div>
     </section>
