@@ -363,6 +363,13 @@
           <tr><td>Stability</td><td><em>first scan at boot, scans never block the live portal, index() renamed to avoid a libc clash</em></td></tr>
         </tbody>
       </table>
+      <p>
+        This was a two-person rebuild. <a href="https://github.com/Codistri" target="_blank" rel="noopener">Codistri</a>
+        co-authored it — the admin-token access control, the <code>String</code> rework that keeps the
+        heap from fragmenting on the ESP32, the periodic uptime save that reduces NVS flash wear, and
+        a good deal of the refactoring. The project is released under the GPL-3.0-or-later, with the
+        original MIT notice retained for aadesh0706's work.
+      </p>
     </section>
 
     <!-- ── 08 DEFENCE ── -->
